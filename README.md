@@ -220,7 +220,7 @@ Screenshot:
 
 ---
 
-## Display Supported Message Pairs
+## Verify Supported ROS1 ↔ ROS2 Message Conversion Pairs
 
 ```bash
 source ~/ros1_bridge_ws/install/setup.bash
@@ -240,53 +240,15 @@ Screenshots:
 
 ---
 
-## Bridge ROS1 Topic to ROS2
+## Result
 
-### Terminal 1 (ROS1)
+The ROS1 Bridge package was successfully cloned, built, and tested.  
+The dynamic bridge was able to display the supported ROS1 ↔ ROS2 message and service conversion pairs, confirming that the bridge environment was configured correctly.
 
-```bash
-source /opt/ros/noetic/setup.bash
+### Achievements
 
-roscore
-
-rosrun turtlesim turtlesim_node
-```
-
-### Terminal 2 (ROS1 Bridge)
-
-```bash
-source /opt/ros/noetic/setup.bash
-source /opt/ros/foxy/setup.bash
-source ~/ros1_bridge_ws/install/setup.bash
-
-ros2 run ros1_bridge dynamic_bridge
-```
-
-### Terminal 3 (ROS2)
-
-```bash
-source /opt/ros/foxy/setup.bash
-
-ros2 topic echo /turtle1/pose
-```
-
-Expected Result:
-
-The ROS1 topic `/turtle1/pose` is successfully bridged and displayed in ROS2.
-
-Screenshot:
-
-![Bridge Topic Echo](task3_4_bridge_topic_echo.png)
-
----
-
-# Conclusion
-
-Successfully completed the following:
-
-- Installed ROS Noetic and ROS2 Foxy.
-- Manipulated TurtleSim in ROS1 and ROS2.
-- Built and tested ROS1 Bridge.
-- Verified supported ROS1 ↔ ROS2 message conversion pairs.
-- Bridged the `/turtle1/pose` topic from ROS1 to ROS2.
-- Confirmed communication between ROS1 and ROS2 using Dynamic Bridge.
+- Created a ROS1 Bridge workspace.
+- Cloned the ROS1 Bridge package from the Foxy branch.
+- Built the bridge successfully using `colcon`.
+- Verified ROS1 ↔ ROS2 compatibility through the dynamic bridge.
+- Displayed supported message and service conversion pairs.
